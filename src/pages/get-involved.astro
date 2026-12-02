@@ -2,7 +2,7 @@
 import Layout from '../layouts/Layout.astro';
 import PageHero from '../components/PageHero.astro';
 import Calendar from '../components/Calendar.astro';
-import SignupForm from '../components/SignupForm.astro';
+import SignupButton from '../components/SignupButton.astro';
 import DonateButton from '../components/DonateButton.astro';
 import PhotoStrip from '../components/PhotoStrip.astro';
 import { volunteerHero, nativePlants } from '../data/photos';
@@ -17,16 +17,16 @@ import { volunteerHero, nativePlants } from '../data/photos';
     </section>
 
     <section class="wrap two">
-      <div>
+      <div class="card">
         <h2>Stay in touch</h2>
-        <p class="lead">Get news about Kaiwi and new volunteer opportunities.</p>
-        <SignupForm />
+        <p class="lead">Get news about the Kaiwi Coast and new volunteer opportunities.</p>
+        <SignupButton />
       </div>
-      <aside>
+      <div class="card">
         <h2>Support the work</h2>
-        <p class="lead">Donations help Livable Maunalua Hui protect and care for Kaiwi.</p>
+        <p class="lead">Donations help Livable Maunalua Hui protect and care for the Kaiwi Coast.</p>
         <DonateButton label="Donate to LMH" />
-      </aside>
+      </div>
     </section>
 
     <section class="wrap">
@@ -39,8 +39,8 @@ import { volunteerHero, nativePlants } from '../data/photos';
 
 <style>
   section { padding-top: 40px; padding-bottom: 8px; }
-  .two { display: grid; grid-template-columns: 1.6fr 1fr; gap: 40px; align-items: start; }
-  aside { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 24px; }
+  .two { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; align-items: stretch; }
+  .card { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 24px; }
   .lead { color: var(--muted); margin: 0 0 16px; max-width: 58ch; }
-  @media (max-width: 800px) { .two { grid-template-columns: 1fr; gap: 24px; } }
+  @media (max-width: 800px) { .two { grid-template-columns: 1fr; } }
 </style>

@@ -9,8 +9,8 @@ export const site = {
   // PayPal donation link
   donateUrl: 'https://www.paypal.com/donate/?hosted_button_id=BNCYF67CHXRJ6',
 
-  // Signup form webhook. The form stays disabled until YOUR_WEBHOOK_ID is replaced.
-  signupUrl: 'https://hook.us1.make.com/YOUR_WEBHOOK_ID',
+  // Email signup form webhook
+  signupUrl: 'https://hook.us2.make.com/egfjwkp5kp304atdh4o6qtlfpayehept',
 
   // YouTube video ID (the part after v= in the link)
   filmId: 'Nz_gndVh1es',

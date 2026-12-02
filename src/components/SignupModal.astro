@@ -1,0 +1,136 @@
+---
+import { site } from '../data/site';
+---
+
+<dialog id="signup-dialog" aria-labelledby="signup-title">
+  <div class="inner">
+    <button type="button" class="close" data-signup-close aria-label="Close">×</button>
+
+    <div id="signup-form-view">
+      <h2 id="signup-title">Stay in touch</h2>
+      <p class="intro">Get news about Kaiwi and new volunteer opportunities.</p>
+
+      <form class="signup" action={site.signupUrl} method="POST">
+        <div class="grid">
+          <label>First name <span class="req">(required)</span>
+            <input name="first_name" autocomplete="given-name" required />
+          </label>
+          <label>Email <span class="req">(required)</span>
+            <input name="email" type="email" autocomplete="email" required />
+          </label>
+          <label>Phone <input name="phone" type="tel" autocomplete="tel" /></label>
+          <label>Address <input name="address_line1" autocomplete="address-line1" /></label>
+          <label>Address line 2 <input name="address_line2" autocomplete="address-line2" /></label>
+          <label>City <input name="city" autocomplete="address-level2" /></label>
+          <label>State / province / region <input name="region" autocomplete="address-level1" /></label>
+          <label>ZIP / postal code <input name="postal_code" autocomplete="postal-code" /></label>
+          <label>Country <input name="country" autocomplete="country-name" /></label>
+        </div>
+
+        <p class="trap" aria-hidden="true">
+          <label>Leave this empty <input name="bot-field" tabindex="-1" autocomplete="off" /></label>
+        </p>
+
+        <p class="note">
+          We don’t share your information outside Livable Maunalua Hui. Your address is optional and helps us
+          understand the communities interested in our work.
+        </p>
+        <p class="error" role="alert" hidden>Something went wrong. Please check your connection and try again.</p>
+        <button class="btn" type="submit">Sign up for updates</button>
+      </form>
+    </div>
+
+    <div id="signup-done-view" hidden>
+      <h2>Thank you!</h2>
+      <p class="intro">You’re on the list. We’ll share news about Kaiwi and upcoming volunteer opportunities.</p>
+      <button type="button" class="btn" data-signup-close>Close</button>
+    </div>
+  </div>
+</dialog>
+
+<style>
+  dialog {
+    width: min(620px, calc(100% - 24px)); max-height: 92vh; padding: 0; border: 0; border-radius: var(--radius);
+    background: var(--surface); color: var(--ink); overflow-y: auto; box-shadow: 0 20px 60px rgba(0, 0, 0, 0.35);
+  }
+  dialog::backdrop { background: rgba(5, 25, 28, 0.6); }
+  .inner { position: relative; padding: 28px 24px 24px; }
+  .close {
+    position: absolute; top: 8px; right: 8px; width: 44px; height: 44px; border: 0; border-radius: 50%;
+    background: none; color: var(--muted); font-size: 1.8rem; line-height: 1; cursor: pointer;
+  }
+  .close:hover { background: var(--bg); color: var(--ink); }
+  h2 { padding-right: 40px; }
+  .intro { color: var(--muted); margin: 0 0 18px; }
+  .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  label { display: block; font-weight: 600; font-size: 0.92rem; }
+  .req { font-weight: 400; color: var(--muted); }
+  input { width: 100%; margin-top: 4px; padding: 10px; border: 1.5px solid var(--line); border-radius: 6px; font: inherit; background: #fff; color: var(--ink); }
+  .trap { position: absolute; left: -9999px; height: 0; overflow: hidden; }
+  .note { color: var(--muted); font-size: 0.9rem; margin: 14px 0; }
+  .error { color: #a12622; font-weight: 600; margin: 0 0 12px; }
+  @media (max-width: 560px) {
+    .grid { grid-template-columns: 1fr; }
+    .inner { padding: 24px 18px 20px; }
+  }
+</style>
+
+<script>
+  const getDialog = () => document.getElementById('signup-dialog') as HTMLDialogElement | null;
+
+  function showView(done: boolean) {
+    document.getElementById('signup-form-view')!.hidden = done;
+    document.getElementById('signup-done-view')!.hidden = !done;
+    if (done) document.querySelector<HTMLElement>('#signup-done-view .btn')?.focus();
+  }
+
+  document.addEventListener('click', (e) => {
+    const target = e.target as HTMLElement;
+    const dialog = getDialog();
+    if (!dialog) return;
+
+    if (target.closest('[data-signup-open]')) {
+      dialog.querySelector<HTMLFormElement>('form')?.reset();
+      dialog.querySelector<HTMLElement>('.error')!.hidden = true;
+      showView(false);
+      dialog.showModal();
+    } else if (target.closest('[data-signup-close]') || target === dialog) {
+      dialog.close();
+    }
+  });
+
+  document.addEventListener('submit', async (e) => {
+    const form = e.target as HTMLFormElement;
+    if (!form.matches('form.signup')) return;
+    e.preventDefault();
+
+    const data = new FormData(form);
+    if (data.get('bot-field')) {
+      showView(true);
+      return;
+    }
+    data.delete('bot-field');
+
+    const button = form.querySelector<HTMLButtonElement>('button[type="submit"]')!;
+    const error = form.querySelector<HTMLElement>('.error')!;
+    const label = button.textContent;
+    button.disabled = true;
+    button.textContent = 'Sending…';
+    error.hidden = true;
+
+    try {
+      await fetch(form.action, {
+        method: 'POST',
+        mode: 'no-cors',
+        body: new URLSearchParams(data as unknown as Record<string, string>),
+      });
+      form.reset();
+      showView(true);
+    } catch {
+      error.hidden = false;
+    } finally {
+      button.disabled = false;
+      button.textContent = label;
+    }
+  });
+</script>
