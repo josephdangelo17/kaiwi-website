@@ -1,0 +1,188 @@
+---
+import { Image } from 'astro:assets';
+import { events } from '../data/timeline';
+
+const total = events.length;
+const decadeOf = (year: number) => Math.floor(year / 10) * 10;
+---
+
+<div class="timeline" data-timeline>
+  <div class="rail-scroll">
+    <div class="rail" role="tablist" aria-label={`Timeline of events from ${events[0].year} to ${events[total - 1].year}`}>
+      {events.map((e, i) => (
+        <button
+          type="button"
+          role="tab"
+          class="stop"
+          id={`tl-tab-${i}`}
+          aria-controls={`tl-panel-${i}`}
+          aria-selected={i === 0 ? 'true' : 'false'}
+          tabindex={i === 0 ? 0 : -1}
+          data-decade={decadeOf(e.year)}
+        >
+          <span class="dot"></span>
+          <span class="yr">{e.year}</span>
+        </button>
+      ))}
+    </div>
+  </div>
+
+  <div class="stepper">
+    <button type="button" class="step" data-prev aria-label="Earlier event">← Earlier</button>
+    <span class="count" aria-live="polite"><span data-current>1</span> of {total}</span>
+    <button type="button" class="step" data-next aria-label="Later event">Later →</button>
+  </div>
+
+  <div class="panels">
+    {events.map((e, i) => (
+      <article
+        class={`panel${e.images?.length ? ' has-photo' : ''}`}
+        role="tabpanel"
+        id={`tl-panel-${i}`}
+        aria-labelledby={`tl-tab-${i}`}
+        data-decade={decadeOf(e.year)}
+        hidden={i !== 0}
+      >
+        <div class="text">
+          <p class="year">{e.year}</p>
+          <h3>{e.title}</h3>
+          <p class="body">{e.text}</p>
+        </div>
+        {e.images?.map((img) => (
+          <figure>
+            <Image src={img.src} alt={img.alt} width={img.src.width} height={img.src.height} format="webp" quality={85} loading="lazy" />
+          </figure>
+        ))}
+      </article>
+    ))}
+  </div>
+
+  <p class="credit">
+    Timeline content and photos adapted from the Kaiwi Coalition’s poster “Forty Five Years of Community Aloha for Ka Iwi Coast Mauka to Makai” (2018).
+    <a href="/ka-iwi-timeline.jpg" target="_blank" rel="noopener noreferrer">View the original poster</a>
+  </p>
+</div>
+
+<noscript>
+  <style>
+    .panel[hidden] { display: block; }
+  </style>
+</noscript>
+
+<style>
+  .timeline { --d: #0e6b73; }
+  [data-decade='1970'] { --d: #7dbfe0; }
+  [data-decade='1980'] { --d: #4fa9d4; }
+  [data-decade='1990'] { --d: #2c93c3; }
+  [data-decade='2000'] { --d: #1a7fa8; }
+  [data-decade='2010'] { --d: #0e6b73; }
+
+  .rail-scroll { overflow-x: auto; scrollbar-width: thin; padding-bottom: 4px; }
+  .rail { position: relative; display: flex; width: max-content; min-width: 100%; }
+  .rail::before {
+    content: ''; position: absolute; left: 0; right: 0; top: 22px; height: 6px; border-radius: 3px;
+    background: linear-gradient(to right, #7dbfe0, #4fa9d4, #2c93c3, #1a7fa8, #0e6b73);
+  }
+  .stop {
+    position: relative; flex: 1 0 60px; display: flex; flex-direction: column; align-items: center; gap: 6px;
+    padding: 12px 0 8px; background: none; border: 0; cursor: pointer; color: var(--muted); font: inherit;
+  }
+  .dot {
+    width: 20px; height: 20px; border-radius: 50%; background: var(--d); border: 3px solid #fff;
+    box-shadow: 0 0 0 1.5px var(--d); transition: transform 0.15s ease, background 0.15s ease;
+  }
+  .yr { font-size: 0.9rem; font-weight: 600; }
+  .stop:hover .dot { transform: scale(1.25); }
+  .stop[aria-selected='true'] { color: var(--ink); }
+  .stop[aria-selected='true'] .dot { background: var(--gold); transform: scale(1.5); box-shadow: 0 0 0 2px var(--ink); }
+
+  .stepper { display: flex; align-items: center; justify-content: space-between; margin: 14px 0 12px; }
+  .step {
+    background: var(--surface); color: var(--sea); border: 1.5px solid var(--line); border-radius: 99px;
+    padding: 9px 18px; min-height: 44px; font: 600 0.95rem system-ui, sans-serif; cursor: pointer;
+  }
+  .step:hover { border-color: var(--sea); }
+  .step:disabled { opacity: 0.4; cursor: default; }
+  .count { color: var(--muted); font-size: 0.95rem; }
+
+  .panel {
+    display: grid; grid-template-columns: 1fr; gap: 20px; align-items: start;
+    background: var(--surface); border: 1px solid var(--line); border-top: 6px solid var(--d);
+    border-radius: var(--radius); padding: 24px;
+  }
+  .panel[hidden] { display: none; }
+  .panel.has-photo { grid-template-columns: 1.5fr 1fr; }
+  .year { font: 700 2.6rem/1 Georgia, serif; color: var(--sea); margin: 0 0 8px; }
+  h3 { font-size: 1.4rem; }
+  .body { margin: 0; font-size: 1.05rem; }
+  figure { margin: 0; }
+  figure :global(img) { width: 100%; height: auto; border-radius: 8px; display: block; background: #eee; }
+  figure + figure { margin-top: 12px; }
+  .credit { margin: 14px 0 0; color: var(--muted); font-size: 0.85rem; }
+
+  @media (max-width: 700px) {
+    .panel { padding: 18px; }
+    .panel.has-photo { grid-template-columns: 1fr; }
+    .year { font-size: 2.2rem; }
+    h3 { font-size: 1.25rem; }
+    figure { max-width: 320px; }
+  }
+  @media (prefers-reduced-motion: reduce) { .dot { transition: none; } }
+</style>
+
+<script>
+  function initTimelines() {
+    document.querySelectorAll<HTMLElement>('[data-timeline]').forEach((root) => {
+      if (root.dataset.ready) return;
+      root.dataset.ready = 'true';
+
+      const tabs = Array.from(root.querySelectorAll<HTMLButtonElement>('[role="tab"]'));
+      const panels = Array.from(root.querySelectorAll<HTMLElement>('[role="tabpanel"]'));
+      const scroller = root.querySelector<HTMLElement>('.rail-scroll')!;
+      const prev = root.querySelector<HTMLButtonElement>('[data-prev]')!;
+      const next = root.querySelector<HTMLButtonElement>('[data-next]')!;
+      const counter = root.querySelector<HTMLElement>('[data-current]')!;
+      let current = 0;
+
+      const select = (i: number, focus = false) => {
+        current = Math.max(0, Math.min(tabs.length - 1, i));
+        tabs.forEach((tab, n) => {
+          tab.setAttribute('aria-selected', String(n === current));
+          tab.tabIndex = n === current ? 0 : -1;
+          panels[n].hidden = n !== current;
+        });
+        counter.textContent = String(current + 1);
+        prev.disabled = current === 0;
+        next.disabled = current === tabs.length - 1;
+        const tab = tabs[current];
+        scroller.scrollTo({ left: tab.offsetLeft - (scroller.clientWidth - tab.offsetWidth) / 2, behavior: 'smooth' });
+        if (focus) tab.focus({ preventScroll: true });
+      };
+
+      tabs.forEach((tab, i) => tab.addEventListener('click', () => select(i)));
+      prev.addEventListener('click', () => select(current - 1));
+      next.addEventListener('click', () => select(current + 1));
+
+      root.querySelector('.rail')!.addEventListener('keydown', (e) => {
+        const key = (e as KeyboardEvent).key;
+        const moves: Record<string, number> = { ArrowRight: current + 1, ArrowLeft: current - 1, Home: 0, End: tabs.length - 1 };
+        if (key in moves) {
+          e.preventDefault();
+          select(moves[key], true);
+        }
+      });
+
+      let startX = 0;
+      const area = root.querySelector<HTMLElement>('.panels')!;
+      area.addEventListener('touchstart', (e) => (startX = e.touches[0].clientX), { passive: true });
+      area.addEventListener('touchend', (e) => {
+        const dx = e.changedTouches[0].clientX - startX;
+        if (Math.abs(dx) > 60) select(current + (dx < 0 ? 1 : -1));
+      });
+
+      select(0);
+    });
+  }
+
+  document.addEventListener('astro:page-load', initTimelines);
+</script>

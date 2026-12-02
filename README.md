@@ -8,3 +8,6 @@ npm install npm run dev # opens a live preview at http://localhost:4321 npm run 
 
 Updating events (no code)
 events live in Google Calendar. Add, edit, or delete them there and the website updates automatically.
+
+Updating the history timeline
+the timeline on the History page is built from the list in src/data/timeline.ts. Each entry has a year, a title, the text, and optional photos (kept in src/assets/timeline). Add or edit an entry there and the timeline updates. Entries show in the order they are listed.
