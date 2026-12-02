@@ -1,6 +1,7 @@
 ---
 import Layout from '../layouts/Layout.astro';
 import PageHero from '../components/PageHero.astro';
+import Timeline from '../components/Timeline.astro';
 import { Image } from 'astro:assets';
 import { site } from '../data/site';
 import { historyHero, plaque, communityEvent, communityPanel } from '../data/photos';
@@ -10,7 +11,13 @@ import { historyHero, plaque, communityEvent, communityPanel } from '../data/pho
   <PageHero title="History of Kaiwi" image={historyHero} />
   <main>
     <section class="wrap">
-      <h2>They Saved the Ka Iwi Coast</h2>
+      <h2>Timeline of the protection</h2>
+      <p class="lead">From 1972 to today, residents, nonprofits, and agencies worked together to protect the Kaiwi coast, mauka to makai. Select a year to read what happened.</p>
+      <Timeline />
+    </section>
+
+    <section class="wrap">
+      <h2>They Saved the Kaiwi Coast</h2>
       <p class="lead">A short film (about 6 minutes) on how residents, conservation groups, and agencies worked together to protect the coast.</p>
       <div class="video">
         <iframe
