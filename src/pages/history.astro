@@ -50,7 +50,10 @@ import { historyHero, plaque, communityEvent, communityPanel } from '../data/pho
       <h2>People power</h2>
       <p class="lead">Community gatherings keep the story and the work going.</p>
       <div class="events">
-        <Image src={communityEvent.src} alt={communityEvent.alt} widths={[480, 800, 1200]} sizes="(min-width: 800px) 50vw, 100vw" format="webp" quality={72} loading="lazy" />
+        <figure>
+          <Image src={communityEvent.src} alt={communityEvent.alt} widths={[480, 800, 1200]} sizes="(min-width: 800px) 50vw, 100vw" format="webp" quality={72} loading="lazy" />
+          <figcaption>Community members gather at Patagonia for an event about protecting the Kaiwi Coast.</figcaption>
+        </figure>
         <Image src={communityPanel.src} alt={communityPanel.alt} widths={[480, 800, 1200]} sizes="(min-width: 800px) 50vw, 100vw" format="webp" quality={72} loading="lazy" />
       </div>
     </section>
@@ -68,5 +71,6 @@ import { historyHero, plaque, communityEvent, communityPanel } from '../data/pho
   figure :global(img) { width: 100%; height: auto; border-radius: var(--radius); display: block; }
   .events { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
   .events :global(img) { width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; border-radius: var(--radius); display: block; }
+  .events figcaption { margin-top: 8px; color: var(--muted); font-size: 0.92rem; }
   @media (max-width: 800px) { .two, .events { grid-template-columns: 1fr; } }
 </style>
