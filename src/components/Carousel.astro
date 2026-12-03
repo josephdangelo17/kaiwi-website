@@ -7,9 +7,9 @@ const { images } = Astro.props;
 ---
 
 <section class="carousel" aria-roledescription="carousel" aria-label="Photos of the Kaiwi Coast" data-carousel>
-  <ul class="track" tabindex="0" aria-label="Photo slides. Use the left and right arrow keys to browse.">
+  <div class="track" tabindex="0" aria-label="Photo slides. Use the left and right arrow keys to browse.">
     {images.map((img, i) => (
-      <li class="slide" role="group" aria-roledescription="slide" aria-label={`${i + 1} of ${images.length}`}>
+      <div class="slide" role="group" aria-roledescription="slide" aria-label={`${i + 1} of ${images.length}`}>
         <Image
           src={img.src}
           alt={img.alt}
@@ -20,9 +20,9 @@ const { images } = Astro.props;
           loading={i === 0 ? 'eager' : 'lazy'}
           fetchpriority={i === 0 ? 'high' : 'auto'}
         />
-      </li>
+      </div>
     ))}
-  </ul>
+  </div>
 
   <div class="overlay"><div class="wrap"><slot /></div></div>
 
