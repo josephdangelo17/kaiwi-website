@@ -78,13 +78,14 @@ const decadeOf = (year: number) => Math.floor(year / 10) * 10;
   [data-decade='2010'] { --d: #0e6b73; }
 
   .rail-scroll { overflow-x: auto; scrollbar-width: thin; padding-bottom: 4px; }
-  .rail { position: relative; display: flex; justify-content: space-between; width: max-content; min-width: 100%; }
+  .rail { position: relative; display: flex; justify-content: flex-start; width: max-content; min-width: 100%; }
   .rail::before {
-    content: ''; position: absolute; left: 36px; right: 36px; top: 19px; height: 6px; border-radius: 3px;
+    content: ''; position: absolute; left: 36px; right: 36px; top: 22px; height: 6px; border-radius: 3px;
+    transform: translateY(-50%); pointer-events: none;
     background: linear-gradient(to right, #7dbfe0, #4fa9d4, #2c93c3, #1a7fa8, #0e6b73);
   }
   .stop {
-    position: relative; flex: 0 0 72px; display: flex; flex-direction: column; align-items: center; gap: 6px;
+    position: relative; flex: 1 0 72px; min-width: 72px; display: flex; flex-direction: column; align-items: center; gap: 6px;
     padding: 12px 0 8px; background: none; border: 0; cursor: pointer; color: var(--muted); font: inherit;
   }
   .dot {
