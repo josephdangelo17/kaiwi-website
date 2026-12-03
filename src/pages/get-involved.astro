@@ -6,7 +6,18 @@ import SignupButton from '../components/SignupButton.astro';
 import DonateButton from '../components/DonateButton.astro';
 import PhotoStrip from '../components/PhotoStrip.astro';
 import { volunteerHero, nativePlants } from '../data/photos';
+
+const plantNames = [
+  'Hinahina kū kahakai',
+  'Nohu',
+  'Maiapilo',
+  'Naupaka kahakai',
+  'ʻAʻaliʻi',
+  'ʻOhai',
+];
 ---
+
+
 
 <Layout title="Get Involved" description="Find volunteer events caring for the Kaiwi Coast and sign up to stay in touch.">
   <PageHero title="Get Involved" image={volunteerHero} />
@@ -32,7 +43,7 @@ import { volunteerHero, nativePlants } from '../data/photos';
     <section class="wrap">
       <h2>What you’ll be caring for</h2>
       <p class="lead">Native plants like these grow along the Kaiwi Coast.</p>
-      <PhotoStrip images={nativePlants} />
+      <PhotoStrip images={nativePlants} captions={plantNames} />
     </section>
   </main>
 </Layout>
