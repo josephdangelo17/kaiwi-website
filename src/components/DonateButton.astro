@@ -1,36 +1,18 @@
 ---
-import { site } from '../data/site';
+import { site } from "../data/site";
 
 interface Props {
   label?: string;
-  showPayPalMark?: boolean;
 }
 
-const { label = 'Donate', showPayPalMark = false } = Astro.props;
+const { label = "Donate" } = Astro.props;
 ---
 
 <a
-  class:list={['btn', 'gold', { 'with-paypal-mark': showPayPalMark }]}
+  class:list={["btn", "gold"]}
   href={site.donateUrl}
   target="_blank"
   rel="noopener noreferrer"
-  aria-label={showPayPalMark ? `${label} via PayPal` : undefined}
 >
   {label}
-  {showPayPalMark && (
-    <img src="/paypal-monogram.png" alt="" width="901" height="1086" class="paypal-mark" />
-  )}
 </a>
-
-<style>
-  .with-paypal-mark {
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
-  }
-
-  .paypal-mark {
-    width: auto;
-    height: 20px;
-  }
-</style>
