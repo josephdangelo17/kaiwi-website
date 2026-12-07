@@ -24,11 +24,19 @@ const { images } = Astro.props;
     ))}
   </div>
 
-  <div class="overlay"><div class="wrap"><slot /></div></div>
+  <div class="overlay">
+    <div class="wrap">
+      <slot />
+      <div class="captions">
+        {images.map((img, i) => (
+          <p class={`caption${i === 0 ? ' active' : ''}`} aria-hidden={i === 0 ? 'false' : 'true'} set:html={img.caption ?? ''} />
+        ))}
+      </div>
+    </div>
+  </div>
 
   <div class="controls">
     <button type="button" data-prev aria-label="Previous photo">‹</button>
-    <button type="button" data-toggle aria-label="Pause slideshow">Pause</button>
     <button type="button" data-next aria-label="Next photo">›</button>
   </div>
 </section>
@@ -49,16 +57,21 @@ const { images } = Astro.props;
   }
   .overlay > .wrap { width: 100%; }
   .overlay :global(h1) { color: #fff; text-shadow: 0 2px 12px rgba(0, 0, 0, 0.4); }
-  .overlay :global(p) { max-width: 52ch; margin: 0 0 16px; font-size: 1.1rem; }
-  .overlay :global(a) { pointer-events: auto; }
-  .overlay :global(.row) { display: flex; gap: 12px; flex-wrap: wrap; }
+  .captions { display: grid; max-width: min(62ch, 100%); margin-bottom: 8px; }
+  .caption {
+    grid-area: 1 / 1; margin: 0; font-size: 1.15rem; line-height: 1.45; text-shadow: 0 1px 8px rgba(0, 0, 0, 0.5);
+    opacity: 0; visibility: hidden; transition: opacity 0.4s ease, visibility 0s linear 0.4s;
+  }
+  .caption.active { opacity: 1; visibility: visible; transition-delay: 0s; }
+  .caption :global(a) { color: #fff; text-decoration: underline; pointer-events: auto; }
+  @media (max-width: 640px) { .caption { font-size: 1rem; } }
   .controls { position: absolute; right: 16px; bottom: 14px; display: flex; gap: 8px; align-items: center; }
   .controls button {
     background: rgba(255, 255, 255, 0.92); color: var(--ink); border: 0; border-radius: 99px;
     min-width: 40px; height: 40px; padding: 0 14px; font: 600 0.95rem system-ui, sans-serif; cursor: pointer;
   }
   .controls button:hover { background: #fff; }
-  @media (prefers-reduced-motion: reduce) { .track { scroll-behavior: auto; } }
+  @media (prefers-reduced-motion: reduce) { .track { scroll-behavior: auto; } .caption { transition: none; } }
 </style>
 
 <script>
@@ -68,21 +81,33 @@ const { images } = Astro.props;
     document.querySelectorAll<HTMLElement>('[data-carousel]').forEach((root) => {
       const track = root.querySelector<HTMLElement>('.track')!;
       const slides = track.children.length;
-      const toggle = root.querySelector<HTMLButtonElement>('[data-toggle]')!;
       const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-      let paused = reduced;
+      const captions = Array.from(root.querySelectorAll<HTMLElement>('.caption'));
       let hovering = false;
+      let shown = 0;
+      let frame = 0;
 
       const current = () => Math.round(track.scrollLeft / track.clientWidth);
       const go = (i: number) => track.scrollTo({ left: ((i + slides) % slides) * track.clientWidth });
-      const label = () => {
-        toggle.textContent = paused ? 'Play' : 'Pause';
-        toggle.setAttribute('aria-label', paused ? 'Play slideshow' : 'Pause slideshow');
+      const showCaption = (i: number) => {
+        if (i === shown) return;
+        shown = i;
+        captions.forEach((c, n) => {
+          c.classList.toggle('active', n === i);
+          c.setAttribute('aria-hidden', String(n !== i));
+        });
       };
+      track.addEventListener(
+        'scroll',
+        () => {
+          cancelAnimationFrame(frame);
+          frame = requestAnimationFrame(() => showCaption(Math.min(slides - 1, Math.max(0, current()))));
+        },
+        { passive: true },
+      );
 
       root.querySelector('[data-prev]')!.addEventListener('click', () => go(current() - 1));
       root.querySelector('[data-next]')!.addEventListener('click', () => go(current() + 1));
-      toggle.addEventListener('click', () => { paused = !paused; label(); });
       root.addEventListener('mouseenter', () => (hovering = true));
       root.addEventListener('mouseleave', () => (hovering = false));
       track.addEventListener('keydown', (e) => {
@@ -90,11 +115,10 @@ const { images } = Astro.props;
         if (e.key === 'ArrowRight') { e.preventDefault(); go(current() + 1); }
       });
 
-      label();
       window.clearInterval(timer);
       timer = window.setInterval(() => {
-        if (!paused && !hovering && !root.contains(document.activeElement)) go(current() + 1);
-      }, 5500);
+        if (!reduced && !hovering && !root.contains(document.activeElement)) go(current() + 1);
+      }, 7000);
     });
   }
 
