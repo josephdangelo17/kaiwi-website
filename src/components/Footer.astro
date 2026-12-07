@@ -1,18 +1,24 @@
 ---
-import { site } from '../data/site';
-
-const names = new Intl.ListFormat('en', { style: 'long', type: 'conjunction' }).format(site.builtBy);
 ---
 
 <footer class="site-footer">
-  <div class="wrap">
-    <p>{site.name}, a project of {site.org}.</p>
-    <p>Website created by Worcester Polytechnic Institute students in partnership with {site.org}.</p>
-    {site.photoCredit && <p>{site.photoCredit}</p>}
+  <div class="wrap footer-grid">
+    <div>
+      <p>© {new Date().getFullYear()} Kaiwi Coalition. All rights reserved.</p>
+      <p>Made with Aloha by the WPI Internship Team.</p>
+      <p>Photos by <a href="https://hawkinsbillings.com/" target="_blank" rel="noopener noreferrer">Hawkins Billings</a>.</p>
+    </div>
+    <div class="social">
+      <a href="https://www.facebook.com/kaiwicoast" target="_blank" rel="noopener noreferrer">Facebook: Kaiwi Coalition</a>
+      <a href="mailto:kaiwi@lhkh.org">Email Kaiwi Coalition</a>
+    </div>
   </div>
 </footer>
 
 <style>
   .site-footer { border-top: 1px solid var(--line); padding: 24px 0; color: var(--muted); font-size: 0.9rem; margin-top: 24px; }
   p { margin: 0 0 4px; }
+  .footer-grid { display: flex; justify-content: space-between; align-items: flex-start; gap: 24px; }
+  .social { display: flex; flex-direction: column; gap: 6px; }
+  @media (max-width: 620px) { .footer-grid { flex-direction: column; } }
 </style>

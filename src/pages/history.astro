@@ -12,7 +12,7 @@ import { historyHero, plaque, communityEvent, communityPanel } from '../data/pho
   <main>
     <section class="wrap">
       <h2>Timeline of the protection</h2>
-      <p class="lead">From 1972 to today, residents, nonprofits, and agencies worked together to protect the Kaiwi coast, mauka to makai. Select a year to read what happened.</p>
+      <p class="lead">From 1972 to today, residents, nonprofits, and agencies worked together to protect the Kaiwi Coast, mauka to makai, from urban development. Select a year to read what happened.</p>
       <Timeline />
     </section>
 
@@ -22,7 +22,7 @@ import { historyHero, plaque, communityEvent, communityPanel } from '../data/pho
       <div class="video">
         <iframe
           src={`https://www.youtube-nocookie.com/embed/${site.filmId}`}
-          title="They Saved the Ka Iwi Coast"
+          title="They Saved the Kaiwi Coast"
           loading="lazy"
           allow="accelerometer; encrypted-media; picture-in-picture; fullscreen"
           allowfullscreen
@@ -40,10 +40,26 @@ import { historyHero, plaque, communityEvent, communityPanel } from '../data/pho
         <h2>Honoring the community</h2>
         <p>
           A bronze plaque at Makapuʻu, placed in 2018, thanks the many residents from all parts of Oʻahu who, over four
-          decades, opposed urban development along the Ka Iwi coast, mauka to makai.
+          decades, opposed urban development along the Kaiwi Coast, mauka to makai.
         </p>
-        <p>Their aloha ʻāina protected the landscape, the native plant habitats, and the cultural and historic values of Ka Iwi for generations to come.</p>
+        <p>Their aloha ʻāina protected the landscape, native plant and animal habitats, and the cultural and historic values of the Kaiwi Coast for generations to come.</p>
       </div>
+    </section>
+
+    <section class="wrap cultural-history">
+      <h2>Kaiwi Mauka</h2>
+      <p>
+        Ka-iwi translates to “the bone” and is described as a “road and cave, Mauna-lua, Honolulu.” Kaiwi Mauka is located on the southeastern side of Maunalua, near Makapuʻu, and is generally viewed as arid…
+      </p>
+      <p>
+        Kaiwi Mauka, along with the rest of this ʻāina, faces southerly storms that generate high surf, dry out the land with sea spray, and offer abundant yet perilous fishing. This is reflected in the ʻōlelo noʻeau (Hawaiian proverb), <em>Kai pakī o Maunalua</em> — the spraying sea of Maunalua.
+      </p>
+      <p class="source-label">Want to learn more?</p>
+      <p class="source-links">
+        <a href="https://storymaps.arcgis.com/stories/3a32ec6ff77f45e9810c223898ea2ea5" target="_blank" rel="noopener noreferrer">Explore the Kaiwi Coast StoryMap</a> ·
+        <a href="https://drive.google.com/file/d/1F2nGr_pUXfFgm-5pN9siXUYwSrW6CwIl/view?usp=sharing" target="_blank" rel="noopener noreferrer">Kaiwi Stewardship Guide / Management Plan</a> ·
+        <a href="https://hnldoc.ehawaii.gov/hnldoc/document-download?id=21786" target="_blank" rel="noopener noreferrer">East Honolulu Watershed Management Plan (2024)</a>
+      </p>
     </section>
 
     <section class="wrap">
@@ -54,7 +70,10 @@ import { historyHero, plaque, communityEvent, communityPanel } from '../data/pho
           <Image src={communityEvent.src} alt={communityEvent.alt} widths={[480, 800, 1200]} sizes="(min-width: 800px) 50vw, 100vw" format="webp" quality={72} loading="lazy" />
           <figcaption>Community members gather at Patagonia for an event about protecting the Kaiwi Coast.</figcaption>
         </figure>
-        <Image src={communityPanel.src} alt={communityPanel.alt} widths={[480, 800, 1200]} sizes="(min-width: 800px) 50vw, 100vw" format="webp" quality={72} loading="lazy" />
+        <figure>
+          <Image src={communityPanel.src} alt={communityPanel.alt} widths={[480, 800, 1200]} sizes="(min-width: 800px) 50vw, 100vw" format="webp" quality={72} loading="lazy" />
+          <figcaption>Community speakers share stories and information during a gathering.</figcaption>
+        </figure>
       </div>
     </section>
   </main>
@@ -63,6 +82,9 @@ import { historyHero, plaque, communityEvent, communityPanel } from '../data/pho
 <style>
   section { padding-top: 40px; padding-bottom: 8px; }
   .lead { color: var(--muted); margin: 0 0 16px; max-width: 58ch; }
+  .cultural-history { padding-bottom: 24px; }
+  .cultural-history .source-label { margin: 22px 0 8px; font-weight: 650; }
+  .source-links { font-size: 0.95rem; }
   .video { position: relative; aspect-ratio: 16 / 9; border-radius: var(--radius); overflow: hidden; background: #000; }
   .video iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
   .hint { margin: 10px 0 0; font-size: 0.92rem; }
